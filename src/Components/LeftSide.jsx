@@ -1,0 +1,43 @@
+import { FiAlignJustify } from "react-icons/fi";
+import { FaHome } from "react-icons/fa";
+import { useState } from "react";
+import { SiYoutubeshorts } from "react-icons/si";
+import { MdOutlineSubscriptions } from "react-icons/md";
+
+function Content() {
+  return (
+    <div className="absolute -left-4  top-6 rounded-lg shadow-lg p-2 h-[50vh] overflow-scroll bg-white text-xl">
+      <div className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200">
+        <div className="text-2xl">
+          <FaHome></FaHome>
+        </div>
+        <div>Home</div>
+      </div>
+      <div className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200">
+        <div>
+          <SiYoutubeshorts></SiYoutubeshorts>
+        </div>
+        <div>Shorts</div>
+      </div>
+      <div className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200">
+        <div>
+          <MdOutlineSubscriptions></MdOutlineSubscriptions>
+        </div>
+        <div>Subscriptions</div>
+      </div>
+    </div>
+  );
+}
+function LeftSide() {
+  const [leftside, setleftside] = useState(false);
+  return (
+    <div className="flex flex-col  scale-125 rounded-lg hover:bg-zinc-200 p-0.5">
+      <button onClick={() => setleftside(!leftside)} className="cursor-pointer">
+        <FiAlignJustify></FiAlignJustify>
+      </button>
+      <div>{!leftside ? <></> : <Content></Content>}</div>
+    </div>
+  );
+}
+
+export default LeftSide;
