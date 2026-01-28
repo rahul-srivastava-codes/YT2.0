@@ -1,8 +1,8 @@
-import { useState } from "react";
 import Card from "./Card";
+import InfiniteScroll from "react-infinite-scroll-component";
 
 function Category() {
-  const [category, setcategory] = useState([
+  const category = [
     "Music",
     "Gaming",
     "News",
@@ -11,9 +11,9 @@ function Category() {
     "Sports",
     "Learning",
     "Fashion",
-  ]);
+  ];
   return (
-    <div>
+    <div className="spcae-y-8">
       {category.map((item) => (
         <Card key={item} category={item} />
       ))}

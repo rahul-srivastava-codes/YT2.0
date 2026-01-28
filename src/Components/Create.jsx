@@ -3,6 +3,7 @@ import { FaPlus } from "react-icons/fa";
 import { IoMdCloudUpload } from "react-icons/io";
 import { MdOutlinePostAdd } from "react-icons/md";
 import { FcEnteringHeavenAlive } from "react-icons/fc";
+import { Link } from "react-router-dom";
 function Create() {
   const [open, setopen] = useState(false);
   return (
@@ -21,24 +22,33 @@ function Create() {
           <></>
         ) : (
           <div className="absolute shadow-lg bg-zinc-300 rounded-lg w-[9vw] ">
-            <button className="flex items-center justify-between gap-3   p-1">
+            <Link
+              to={"/upload"}
+              className="flex items-center justify-start gap-3 p-2"
+            >
               <div>
                 <IoMdCloudUpload></IoMdCloudUpload>
               </div>
               <div>Upload</div>
-            </button>
-            <button className="flex items-center justify-between gap-3 p-2">
+            </Link>
+            <Link
+              to={"/create_post"}
+              className="flex items-center justify-start gap-3 p-2"
+            >
               <div>
                 <MdOutlinePostAdd />
               </div>
               <div>Create Post</div>
-            </button>
-            <button className="flex items-center justify-between gap-3   p-1">
+            </Link>
+            <Link
+              to={"/go_live"}
+              className="flex items-center justify-start gap-3 p-2"
+            >
               <div>
                 <FcEnteringHeavenAlive></FcEnteringHeavenAlive>
               </div>
               <div>Go Live</div>
-            </button>
+            </Link>
           </div>
         )}
       </div>

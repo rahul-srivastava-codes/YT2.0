@@ -1,30 +1,89 @@
 import { API_KEY, url } from "../utils/Url";
 import { useEffect, useState } from "react";
 import axios from "axios";
-function Card() {
+import { Link } from "react-router-dom";
+import data from "./../assets/data.json";
+
+function Card({ category }) {
   const [videoData, setVideoData] = useState([]);
+
   useEffect(() => {
+    const CACHE_KEY = `yt_cache_${category}`;
+    const CACHE_TTL = 1000 * 60 * 60 * 6; // 6 hours
+
     async function fetchData() {
-      const res = await axios.get(
-        `${url}videoCategories?part=snippet&maxResults=5&key=${API_KEY}&regionCode=IN`,
+      // 1️⃣ Check cache
+      const cached = localStorage.getItem(CACHE_KEY);
+
+      if (cached) {
+        const parsed = JSON.parse(cached);
+        const isValid = Date.now() - parsed.timestamp < CACHE_TTL;
+
+        if (isValid) {
+          setVideoData(parsed.items);
+          return;
+        }
+      }
+
+      // 2️⃣ Fetch from API (only if cache miss)
+      const res = await axios.get(`${url}search`, {
+        params: {
+          part: "snippet",
+          q: category,
+          type: "video",
+          maxResults: 6,
+          regionCode: "IN",
+          key: API_KEY,
+        },
+      });
+
+      // 3️⃣ Save to cache
+      localStorage.setItem(
+        CACHE_KEY,
+        JSON.stringify({
+          items: res.data.items,
+          timestamp: Date.now(),
+        }),
       );
+
       setVideoData(res.data.items);
-      console.log(videoData);
     }
+
     fetchData();
-  }, []);
+  }, [category]);
+
   return (
-    <div className="flex  items-center justify-center flex-wrap gap-5">
-      {videoData.map((item) => {
-        return (
-          <div
-            key={item.id}
-            className=" p-3 border-0.5 bg-zinc-300 w-[25vw] h-[35vh] hover:rounded-lg shadow-amber-30"
+    <div className="w-screen my-5">
+      {/* Category title */}
+      <h2 className="text-xl font-bold mb-4 px-2">{category}</h2>
+
+      {/* Video cards */}
+      <div className="flex flex-wrap gap-5  px-2">
+        {videoData.map((item) => (
+          <Link
+            to={`/detail/${item.id.videoId}`}
+            key={item.id.videoId}
+            className=" cursor-pointer"
           >
-            <h1 className="font-bold">{item.snippet.title}</h1>
-          </div>
-        );
-      })}
+            {/* Thumbnail */}
+            <img
+              src={item.snippet.thumbnails.medium.url}
+              alt={item.snippet.title}
+              className="rounded-xl w-full"
+            />
+
+            {/* Video info */}
+            <div className="mt-2">
+              <h3 className="font-semibold text-sm line-clamp-2">
+                {item.snippet.title}
+              </h3>
+              <p className="text-xs text-gray-600">
+                {item.snippet.channelTitle}
+              </p>
+            </div>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

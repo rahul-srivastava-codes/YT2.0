@@ -4,8 +4,9 @@ import Notification from "./Notification";
 import Search from "./Search";
 import User from "./User";
 import Day from "./Day";
-import { FaMicrophone } from "react-icons/fa";
 import Create from "./Create";
+import YTlogo from "./../../public/YT2.0.png";
+import { Link } from "react-router-dom";
 // import { Link } from "react-router-dom";
 export default function Navbar() {
   return (
@@ -14,11 +15,16 @@ export default function Navbar() {
         <div>
           <LeftSide></LeftSide>
         </div>
-        <div>Logo</div>
+        <Link to={"/"} className="flex items-center ">
+          <img
+            className="h-8 w-auto object-contain"
+            src={YTlogo}
+            alt="Loading.."
+          />
+        </Link>
       </div>
-      <div className="flex items-center justify-start gap-2">
+      <div className="flex items-center justify-evenly gap-1">
         <Search></Search>
-        <FaMicrophone></FaMicrophone>
       </div>
       <div className="flex items-center justify-between gap-5">
         <div className="flex items-center justify-between gap-5">

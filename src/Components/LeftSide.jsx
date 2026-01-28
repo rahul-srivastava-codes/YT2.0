@@ -2,29 +2,39 @@ import { FiAlignJustify } from "react-icons/fi";
 import { FaHome } from "react-icons/fa";
 import { useState } from "react";
 import { SiYoutubeshorts } from "react-icons/si";
+import { Link } from "react-router-dom";
 import { MdOutlineSubscriptions } from "react-icons/md";
 
 function Content() {
   return (
     <div className="absolute -left-4  top-6 rounded-lg shadow-lg p-2 h-[50vh] overflow-scroll bg-white text-xl">
-      <div className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200">
+      <Link
+        to="/"
+        className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200"
+      >
         <div className="text-2xl">
           <FaHome></FaHome>
         </div>
         <div>Home</div>
-      </div>
-      <div className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200">
+      </Link>
+      <Link
+        to={"/shorts"}
+        className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200"
+      >
         <div>
           <SiYoutubeshorts></SiYoutubeshorts>
         </div>
         <div>Shorts</div>
-      </div>
-      <div className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200">
+      </Link>
+      <Link
+        to="/subscription"
+        className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200"
+      >
         <div>
           <MdOutlineSubscriptions></MdOutlineSubscriptions>
         </div>
         <div>Subscriptions</div>
-      </div>
+      </Link>
     </div>
   );
 }
