@@ -1,11 +1,10 @@
-import { useDispatch } from "react-redux";
-import { setDay } from "./../store/Day/DaySlice";
+
 import { useState } from "react";
 import { MdOutlineWbSunny } from "react-icons/md";
 import { FaMoon } from "react-icons/fa";
 
 function Day() {
-  // const dispatch = useDispatch();
+ 
   const [day, setday] = useState(true);
   return (
     <div

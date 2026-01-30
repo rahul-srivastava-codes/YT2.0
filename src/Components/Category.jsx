@@ -13,7 +13,7 @@ function Category() {
     "Fashion",
   ];
   return (
-    <div className="spcae-y-8">
+    <div className="space-y-8 -z-10 w-screen h-[90vh] overflow-scroll">
       {category.map((item) => (
         <Card key={item} category={item} />
       ))}

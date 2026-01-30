@@ -2,7 +2,7 @@ import { BrowserRouter } from "react-router-dom";
 import Path from "./Routes/Route";
 
 export default function App() {
-  document.title = "Youtube";
+  document.title = "YT2.0";
   // const [day, setday] = useState(false);
 
   // const day = useSelector((state) => state.day.value);

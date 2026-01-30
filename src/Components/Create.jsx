@@ -21,7 +21,7 @@ function Create() {
         {!open ? (
           <></>
         ) : (
-          <div className="absolute shadow-lg bg-zinc-300 rounded-lg w-[9vw] ">
+          <div className="absolute z-1 shadow-lg bg-zinc-300 rounded-lg w-[9vw] ">
             <Link
               to={"/upload"}
               className="flex items-center justify-start gap-3 p-2"

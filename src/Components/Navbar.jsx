@@ -10,38 +10,43 @@ import { Link } from "react-router-dom";
 // import { Link } from "react-router-dom";
 export default function Navbar() {
   return (
-    <div className="w-screen flex items-center justify-between py-8 p-5 h-5 border-b shadow-lg bg-white">
-      <div className="flex items-center justify-start gap-2">
+    <div className="w-screen flex items-center justify-between py-8 p-5 h-5 border-b shadow-lg bg-white z-40">
+      <div className="flex items-center justify-start gap-2 scale-120">
         <div>
           <LeftSide></LeftSide>
         </div>
-        <Link to={"/"} className="flex items-center ">
+        <Link to={"/"} className="flex items-center gap-1">
           <img
             className="h-8 w-auto object-contain"
             src={YTlogo}
             alt="Loading.."
           />
+          <div className="font-mono font-bold">YOUTUBE</div>
         </Link>
       </div>
-      <div className="flex items-center justify-evenly gap-1">
+      <div className="flex items-center justify-evenly gap-1 scale-120">
         <Search></Search>
       </div>
       <div className="flex items-center justify-between gap-5">
         <div className="flex items-center justify-between gap-5">
-          <div>
+          <div className="scale-120">
             <Create />
           </div>
-          <div>
+          <Link
+            to="https://github.com/rahul-srivastava-codes/YT2.0"
+            className="cursor-pointer p-1 scale-120 rounded-lg hover:bg-zinc-400"
+            target="_blank"
+          >
             <FaGithub></FaGithub>
-          </div>
-          <div>
+          </Link>
+          <div className="scale-120">
             <Day></Day>
           </div>
         </div>
-        <div>
+        <div className="scale-120">
           <Notification></Notification>
         </div>
-        <div>
+        <div className="scale-120">
           <User></User>
         </div>
       </div>

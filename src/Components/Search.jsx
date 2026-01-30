@@ -87,7 +87,7 @@ function Search() {
           params: {
             part: "snippet",
             q: debouncedInput,
-            maxResults: 5,
+            maxResults: 2,
             type: "video",
             key: API_KEY,
           },
@@ -116,7 +116,7 @@ function Search() {
       <form
         onSubmit={(e) => e.preventDefault()}
         className={`flex items-center gap-2 ${
-          expanded ? "w-[18vw]" : "w-[14vw]"
+          expanded ? "w-[30vw]" : "w-[24vw]"
         }`}
       >
         <div className="flex items-center w-full">
@@ -145,7 +145,7 @@ function Search() {
           <button
             type="button"
             onClick={() => setInput("")}
-            className="absolute left-42 cursor-pointer hover:bg-zinc-400 p-0.5 rounded-lg"
+            className="absolute left-85 cursor-pointer hover:bg-zinc-400 p-0.5 rounded-lg"
           >
             <IoMdClose />
           </button>

@@ -45,7 +45,9 @@ function LeftSide() {
       <button onClick={() => setleftside(!leftside)} className="cursor-pointer">
         <FiAlignJustify></FiAlignJustify>
       </button>
-      <div>{!leftside ? <></> : <Content></Content>}</div>
+      <div className="absolute z-10">
+        {!leftside ? <></> : <Content></Content>}
+      </div>
     </div>
   );
 }
