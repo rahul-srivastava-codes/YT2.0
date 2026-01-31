@@ -5,9 +5,11 @@ import { AiOutlineLike } from "react-icons/ai";
 import Navbar from "./Navbar";
 import RightSide from "./RightSide";
 import { url, API_KEY } from "../utils/Url";
+import useDataStore from "../Store/Data";
 
 function Detail() {
   const { id } = useParams();
+  const { data } = useDataStore();
 
   const [videoData, setVideoData] = useState(null);
   const [channelData, setChannelData] = useState(null);
@@ -44,6 +46,7 @@ function Detail() {
 
     fetchVideo();
   }, [id]);
+  console.log(data);
 
   return (
     <>

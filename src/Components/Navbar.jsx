@@ -7,10 +7,14 @@ import Day from "./Day";
 import Create from "./Create";
 import YTlogo from "./../../public/YT2.0.png";
 import { Link } from "react-router-dom";
+import useDayStore from "../Store/Day";
 // import { Link } from "react-router-dom";
 export default function Navbar() {
+  const day = useDayStore((state) => state.day);
   return (
-    <div className="w-screen flex items-center justify-between py-8 p-5 h-5 border-b shadow-lg bg-white z-40">
+    <div
+      className={`w-screen flex items-center justify-between py-8 p-5 h-5 border-b shadow-lg ${day ? "bg-white" : "bg-zinc-500"} z-40`}
+    >
       <div className="flex items-center justify-start gap-2 scale-120">
         <div>
           <LeftSide></LeftSide>

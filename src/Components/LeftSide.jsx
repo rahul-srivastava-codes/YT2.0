@@ -4,6 +4,9 @@ import { useState } from "react";
 import { SiYoutubeshorts } from "react-icons/si";
 import { Link } from "react-router-dom";
 import { MdOutlineSubscriptions } from "react-icons/md";
+import { CiSettings } from "react-icons/ci";
+import { TbMoodKid } from "react-icons/tb";
+import { TbPremiumRights } from "react-icons/tb";
 
 function Content() {
   return (
@@ -34,6 +37,33 @@ function Content() {
           <MdOutlineSubscriptions></MdOutlineSubscriptions>
         </div>
         <div>Subscriptions</div>
+      </Link>
+      <Link
+        to="/"
+        className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200"
+      >
+        <div className="text-2xl">
+          <CiSettings></CiSettings>
+        </div>
+        <div>Setting</div>
+      </Link>
+      <Link
+        to="/"
+        className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200"
+      >
+        <div className="text-2xl">
+          <TbMoodKid></TbMoodKid>
+        </div>
+        <div>Kids</div>
+      </Link>
+      <Link
+        to="/"
+        className="flex p-1 items-center font-bold gap-5 hover:bg-zinc-200"
+      >
+        <div className="text-2xl">
+          <TbPremiumRights />
+        </div>
+        <div>Premium</div>
       </Link>
     </div>
   );
