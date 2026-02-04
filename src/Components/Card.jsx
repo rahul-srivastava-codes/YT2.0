@@ -13,7 +13,6 @@ function Card({ category }) {
     const CACHE_TTL = 1000 * 60 * 60 * 6; // 6 hours
 
     async function fetchData() {
-      // 1️⃣ Check cache
       const cached = localStorage.getItem(CACHE_KEY);
 
       if (cached) {
@@ -22,11 +21,11 @@ function Card({ category }) {
 
         if (isValid) {
           setVideoData(parsed.items);
+          setdata(parsed.items);
           return;
         }
       }
 
-      // 2️⃣ Fetch from API (only if cache miss)
       const res = await axios.get(`${url}search`, {
         params: {
           part: "snippet",
@@ -38,7 +37,6 @@ function Card({ category }) {
         },
       });
 
-      // 3️⃣ Save to cache
       localStorage.setItem(
         CACHE_KEY,
         JSON.stringify({
@@ -48,7 +46,7 @@ function Card({ category }) {
       );
 
       setVideoData(res.data.items);
-      setdata(videoData);
+      setdata(res.data.items);
     }
 
     fetchData();
