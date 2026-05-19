@@ -9,6 +9,7 @@ import Uploadvideo from "../Components/Uploadvideo";
 import CreatePost from "../Components/CreatePost";
 import GoLive from "../Components/GoLive";
 function Router() {
+  debugger;
   return (
     <Routes>
       <Route path="/" element={<Home></Home>}></Route>

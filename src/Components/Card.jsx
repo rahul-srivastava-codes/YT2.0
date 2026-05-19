@@ -6,7 +6,7 @@ import useDataStore from "../Store/Data";
 
 function Card({ category }) {
   const [videoData, setVideoData] = useState([]);
-  const { setdata } = useDataStore();
+  const { data, setdata } = useDataStore();
 
   useEffect(() => {
     const CACHE_KEY = `yt_cache_${category}`;
@@ -51,6 +51,9 @@ function Card({ category }) {
 
     fetchData();
   }, [category]);
+  useEffect(() => {
+    console.log("GLOBAL DATA:", data);
+  }, [data]);
 
   return (
     <div className="w-screen my-5">
